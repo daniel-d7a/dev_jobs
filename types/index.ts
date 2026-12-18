@@ -5,7 +5,7 @@ export type JobCategory =
   | "fullstack"
   | "mobile"
   | "devops"
-  | "ai - ml";
+  | "ai-ml";
 
 export type JobExperienceLevel = "junior" | "mid" | "senior" | "lead";
 
@@ -43,4 +43,8 @@ export type JobsListResponse = {
     total: number;
     totalPages: number;
   };
+};
+
+export type SingleJobResponse = {
+  job: Job;
 };

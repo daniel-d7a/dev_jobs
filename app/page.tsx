@@ -1,11 +1,11 @@
 import { getJobs } from "@/lib/api";
+import Link from "next/link";
 import HomeSearch from "./components/HomePage/HomeSearch";
 import JobCard from "./components/jobs/JobCard";
+import { ArrowRight } from "lucide-react";
 
 export default async function Home() {
   const jobsData = await getJobs();
-
-  console.log(jobsData);
 
   return (
     <>
@@ -22,7 +22,12 @@ export default async function Home() {
         </div>
       </div>
       <div className="max-w-6xl mx-auto mb-12">
-        <p className="font-semibold my-6 text-xl">Latest Opportunities</p>
+        <div className="flex justify-between items-center ">
+          <p className="font-semibold my-6 text-xl">Latest Opportunities</p>
+          <Link href={"/jobs"} className="text-blue-600 flex items-center">
+            View all roles <ArrowRight size={20}/>
+          </Link>
+        </div>
         <div className="grid grid-cols-3 gap-6">
           {jobsData.jobs.map((j) => (
             <JobCard key={j.id} job={j} />

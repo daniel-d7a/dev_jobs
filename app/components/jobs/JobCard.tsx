@@ -1,6 +1,7 @@
 import { formatSalary, getInitials, limitText } from "@/lib/format";
 import { Job } from "@/types";
 import { MapPin } from "lucide-react";
+import Link from "next/link";
 
 interface JobCardProps {
   job: Job;
@@ -16,7 +17,12 @@ export default function JobCard({ job }: JobCardProps) {
             {initials}
           </div>
           <div>
-            <p className="font-semibold">{limitText(job.title)}</p>
+            <Link
+              href={`/jobs/${job.id}`}
+              className="hover:underline font-semibold"
+            >
+              {limitText(job.title)}
+            </Link>
             <p className="text-[#52525B]">{job.company.name}</p>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { ChevronsRightLeftOffset, Plus } from "lucide-react";
+import Link from "next/link";
 import Button from "../UI/Button";
 
 export default function Header() {
@@ -10,7 +11,7 @@ export default function Header() {
         </div>
         <p className="font-bold">DevJobs</p>
       </div>
-      <div>Browse Jobs</div>
+      <Link href="/jobs">Browse Jobs</Link>
       <div className="flex items-center gap-4">
         <p>Sign in</p>
         <Button rounded Icon={<Plus />}>
